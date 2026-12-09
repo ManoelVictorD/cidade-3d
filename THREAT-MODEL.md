@@ -81,3 +81,20 @@ não um vazamento.
 **Nenhuma.** Nenhum item obrigatório da baseline está em NÃO PASSA. Se um
 item não puder ser aplicado, ele é corrigido — nunca registrado como
 exceção sem autorização explícita do Manoel para aquele item específico.
+
+## 6. Scorecard (A18, P2 — melhoria, não bloqueia deploy)
+
+Varredura inicial (09/12/2026, logo após o primeiro push): 5 alertas de
+code scanning com severidade **None** (nenhum é finding de segurança —
+o SAST Semgrep subiu SARIF com 0 findings). Itens e motivo:
+
+| Alerta Scorecard | Situação |
+|---|---|
+| Fuzzing | Sem fuzzing: site estático sem parser de entrada complexa; a única entrada de texto (busca) é coberta por testes adversários. |
+| CII-Best-Practices | Sem selo CII Best Practices — projeto pequeno, sem processo de certificação; N/A. |
+| SAST | SAST existe (Semgrep + SARIF no code scanning, 0 findings); o Scorecard não detectou a ferramenta na primeira varredura — re-verificar na próxima varredura (push/semanal). |
+| Maintained | Repo criado em 09/12/2026, com commits recentes — re-verificar na próxima varredura. |
+| Code-Review | Sem PRs revisados ainda — os PRs do Dependabot aguardam revisão; o próximo PR mergeado com revisão limpa o item. |
+
+Meta: a pontuação só sobe; os itens acima são acompanhados na auditoria
+semanal (A18), não são findings de segurança e não bloqueiam o deploy.

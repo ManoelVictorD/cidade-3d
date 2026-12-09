@@ -5,6 +5,16 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # 09/12/2026 — typescript travado na major 5: o Dependabot tentou
+    # 5.9.3 -> 7.0.2 e os runs #1772406706 e #1772406576 falharam com
+    # dependency_file_not_resolvable ("Error while updating peer
+    # dependency"): typescript-eslint 8.75.0 exige peer typescript
+    # >=4.8.4 <6.1.0, então o TS 7 não resolve. Sem este ignore, todo
+    # run do Dependabot falha. Revisitar quando o typescript-eslint
+    # suportar TypeScript 7.
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
