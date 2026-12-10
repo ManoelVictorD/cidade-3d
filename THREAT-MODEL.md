@@ -35,7 +35,7 @@ não um vazamento.
 | 8 | Dado inconsistente quebra o app (A10 — condições excepcionais) | Schema Zod estrito na carga do dado (fail-closed); funções puras totais (entrada inválida vira clamp/fallback, nunca exceção); fallback gracioso sem WebGL; testes adversários | `tests/adversario.test.ts` verde |
 | 9 | Dado de exemplo confundido com dado real | Rótulo "Dados de exemplo (fictícios)" no header, no footer e no README; metodologia documentada; nenhum número apresentado como medição | Revisão visual |
 | 10 | Console com mensagem = integridade duvidosa (A39) | Verificação por leitura real do console com Playwright headless (job `console` no CI + `npm run console-check` local); 0 mensagens no carregamento e na interação | Job `console` verde; log com 0 mensagens |
-| 11 | Runtime desatualizado (A32) | Node pinado em 24.22.3 (`engines` + CI `setup-node`); versão com o patch de segurança de 01/dez/2026 | `node --version` ≥ 24.22.3 no CI |
+| 11 | Runtime desatualizado (A32) | Node pinado em 24.24.0 (`engines` + CI `setup-node`); versão com o patch de segurança de 09/dez/2026 | `node --version` ≥ 24.24.0 no CI |
 | 12 | SBOM/proveniência (A25, P2) | SBOM CycloneDX gerado no CI e publicado como artefato (retenção 90 dias) | Artefato `sbom-cyclonedx` no run |
 | 13 | Monitoramento (A28, P2) | Workflow `uptime.yml` (check horário do Pages + issue de alerta) | Run horário verde |
 

@@ -8,7 +8,7 @@
 **Ao vivo:** https://manoelvictord.github.io/cidade-3d/
 
 ![Cidade 3D](https://img.shields.io/badge/dados-exemplo%20fictício-111827)
-![Node](https://img.shields.io/badge/node-%3E%3D24.22.3-111827)
+![Node](https://img.shields.io/badge/node-%3E%3D24.24.0-111827)
 ![Licença MIT](https://img.shields.io/badge/licença-MIT-FACC15)
 
 ## A dor (validada — 6 perguntas)
