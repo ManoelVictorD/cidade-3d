@@ -38,6 +38,7 @@ não um vazamento.
 | 11 | Runtime desatualizado (A32) | Node pinado em 24.24.0 (`engines` + CI `setup-node`); versão com o patch de segurança de 09/dez/2026 | `node --version` ≥ 24.24.0 no CI |
 | 12 | SBOM/proveniência (A25, P2) | SBOM CycloneDX gerado no CI e publicado como artefato (retenção 90 dias) | Artefato `sbom-cyclonedx` no run |
 | 13 | Monitoramento (A28, P2) | Workflow `uptime.yml` (check horário do Pages + issue de alerta) | Run horário verde |
+| 14 | Intrusão/uso indevido sem detecção (A49, P2) | Canary token URL plantada em 11/12/2026 — URL: https://canarytokens.com/stuff/jmch5tiw1gkxl3p2l6t1n6k78/post.jsp, alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial) | URL neste THREAT-MODEL; alerta por e-mail se a URL for acessada |
 
 ## 3. Itens N/A da baseline (com motivo — seção 3)
 
