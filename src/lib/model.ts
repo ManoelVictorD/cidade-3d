@@ -147,7 +147,10 @@ export function computeKpis(buildings: readonly Building[], hour: number): CityK
   }
   let totalKw = 0;
   let totalOcc = 0;
-  let maxKw = 0;
+  // -Infinity (não 0): com consumo 0 em todos os prédios, o primeiro prédio
+  // ainda é o pico — senão peakBuilding ficava null com prédios existentes
+  // (achado do fuzz A46, 11/12/2026: 1 prédio, consumo todo 0).
+  let maxKw = -Infinity;
   let peakBuilding: Building | null = null;
   let totalDailyKwh = 0;
   for (const b of buildings) {

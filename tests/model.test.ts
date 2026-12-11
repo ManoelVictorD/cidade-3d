@@ -139,6 +139,17 @@ describe("computeKpis", () => {
     expect(kpis.totalDailyKwh).toBe(0);
   });
 
+  it("consumo todo zero ainda tem prédio de pico (regressão do fuzz A46, 11/12/2026)", () => {
+    const zeroed = {
+      ...CITY_DATA.buildings[0],
+      consumptionKwh: Array(24).fill(0),
+    };
+    const kpis = computeKpis([zeroed], 12);
+    expect(kpis.maxKw).toBe(0);
+    expect(kpis.peakBuilding).not.toBeNull();
+    expect(kpis.peakBuilding?.id).toBe(zeroed.id);
+  });
+
   it("ocupação média fica entre 0 e 100", () => {
     for (let h = 0; h < 24; h++) {
       const kpis = computeKpis(CITY_DATA.buildings, h);
