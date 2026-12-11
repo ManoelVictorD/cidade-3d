@@ -121,10 +121,14 @@ async function main() {
     const seen = new Set();
     const RENDERING_NOISE = /swiftshader|software webgl|GL Driver Message/i;
     const record = (source, level, text) => {
-      const key = `${level}\n${text}`;
+      // CWE-117 (passada 4, 11/12/2026): texto do console da PÁGINA é dado
+      // não confiável impresso no log do CI — \r/\n forjam linhas no log.
+      // Sanitiza no ponto central antes de guardar.
+      const safe = String(text ?? '').replace(/[\r\n]/g, ' ');
+      const key = `${level}\n${safe}`;
       if (seen.has(key)) return;
       seen.add(key);
-      messages.push({ source, level, text });
+      messages.push({ source, level, text: safe });
     };
     page.on("console", (msg) => {
       // Avisos de renderização por software chegam como console 'warning'.
