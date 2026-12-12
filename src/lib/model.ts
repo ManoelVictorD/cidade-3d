@@ -42,12 +42,18 @@ export function periodLabel(hour: number): string {
   return "Noite";
 }
 
+/** Valor seguro da série: não-finito/negativo vira 0 (gap 5.1 — a função
+ *  promete ser total mesmo fora do schema, ex.: consumo NaN). */
+function safeSeriesValue(value: number | undefined): number {
+  return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : 0;
+}
+
 export function consumptionAt(building: Building, hour: number): number {
-  return building.consumptionKwh[normalizeHour(hour)] ?? 0;
+  return safeSeriesValue(building.consumptionKwh[normalizeHour(hour)]);
 }
 
 export function occupancyAt(building: Building, hour: number): number {
-  return building.occupancyPct[normalizeHour(hour)] ?? 0;
+  return Math.min(100, safeSeriesValue(building.occupancyPct[normalizeHour(hour)]));
 }
 
 // Altura do prédio na cena 3D (metros). Escala raiz quadrada: um prédio que
@@ -161,12 +167,12 @@ export function computeKpis(buildings: readonly Building[], hour: number): CityK
       maxKw = kw;
       peakBuilding = b;
     }
-    totalDailyKwh += b.consumptionKwh.reduce((a, v) => a + v, 0);
+    totalDailyKwh += b.consumptionKwh.reduce((a, v) => a + safeSeriesValue(v), 0);
   }
   const meanKw = totalKw / buildings.length;
   const aboveMeanCount = buildings.filter((b) => consumptionAt(b, h) > meanKw).length;
   let peakHour = 0;
-  let peakHourTotalKw = -1;
+  let peakHourTotalKw = 0;
   for (let hh = 0; hh < 24; hh++) {
     const sum = buildings.reduce((a, b) => a + consumptionAt(b, hh), 0);
     if (sum > peakHourTotalKw) {

@@ -133,7 +133,10 @@ async function main() {
     page.on("console", (msg) => {
       // Avisos de renderização por software chegam como console 'warning'.
       if (msg.type() === "warning" && RENDERING_NOISE.test(msg.text())) {
-        skipped.push({ source: "console", level: msg.type(), text: msg.text() });
+        // CWE-117 (gap 5.3): ignorado também é impresso — sanitiza igual
+        // ao record() (replace é a última operação, constante nova).
+        const safe = String(msg.text() ?? '').replace(/[\r\n]/g, ' ');
+        skipped.push({ source: "console", level: "warning", text: safe });
         return;
       }
       record("console-api", msg.type(), msg.text());

@@ -82,7 +82,12 @@ export const CityDataSchema = z
     note: z.string().min(1),
     buildings: z.array(BuildingSchema).min(1).max(200),
   })
-  .strict();
+  .strict()
+  // Gap 5.2: id duplicado quebra seleção/chave React em silêncio.
+  .refine(
+    (data) => new Set(data.buildings.map((b) => b.id)).size === data.buildings.length,
+    { message: "ids de prédio duplicados" },
+  );
 
 export type CityData = z.infer<typeof CityDataSchema>;
 

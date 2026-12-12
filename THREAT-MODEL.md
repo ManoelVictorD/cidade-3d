@@ -99,3 +99,14 @@ o SAST Semgrep subiu SARIF com 0 findings). Itens e motivo:
 
 Meta: a pontuação só sobe; os itens acima são acompanhados na auditoria
 semanal (A18), não são findings de segurança e não bloqueiam o deploy.
+
+## Correções — auditoria 12/12, passadas 3/4 (frente 1, subconjunto B)
+
+Sem gap importante; melhorias aplicadas:
+
+- **Gap 5.1:** `consumptionAt`/`occupancyAt` tratam não-finito/negativo como
+  0 (ocupação limitada a 100) — `computeKpis` não propaga NaN nem vaza
+  sentinela, mesmo fora do schema.
+- **Gap 5.2:** `CityDataSchema` rejeita ids de prédio duplicados.
+- **Gap 5.3:** avisos ignorados do console-check sanitizados contra log
+  injection, igual aos registrados.
