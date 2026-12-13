@@ -62,9 +62,12 @@ export const BuildingSchema = z
     floors: z.number().int().min(1).max(40),
     areaM2: z.number().finite().min(100).max(60000),
     peakKw: z.number().finite().min(1).max(5000),
-    // kWh consumidos em cada hora (0–23). Valores ≥ 0.
-    consumptionKwh: HourSeries.refine((s) => s.every((v) => v >= 0), {
-      message: "consumptionKwh não pode ter valor negativo",
+    // kWh consumidos em cada hora (0–23). Valores 0..6000: o pico máximo
+    // é 5000 kW e o jitter vai a 1,08 (5400) — teto com folga que barra
+    // valor absurdo (1e308) virando KPI Infinity numa importação futura
+    // (auditoria 13/12).
+    consumptionKwh: HourSeries.refine((s) => s.every((v) => v >= 0 && v <= 6000), {
+      message: "consumptionKwh deve estar entre 0 e 6000",
     }),
     // Ocupação em % em cada hora (0–23). Valores 0–100.
     occupancyPct: HourSeries.refine((s) => s.every((v) => v >= 0 && v <= 100), {
@@ -79,7 +82,7 @@ export const CityDataSchema = z
   .object({
     district: z.string().min(1).max(120),
     city: z.string().min(1).max(120),
-    note: z.string().min(1),
+    note: z.string().min(1).max(500),
     buildings: z.array(BuildingSchema).min(1).max(200),
   })
   .strict()
