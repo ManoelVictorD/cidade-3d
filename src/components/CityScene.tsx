@@ -27,6 +27,7 @@ import {
   periodLabel,
 } from "../lib/model";
 import { useCityStore, type CameraPreset } from "../lib/store";
+import { observarContextoWebgl } from "../lib/contexto-webgl";
 
 const DAY_SKY = new THREE.Color("#bfd9f2");
 const DUSK_SKY = new THREE.Color("#f6c89f");
@@ -125,6 +126,9 @@ export default function CityScene() {
     }
   });
   const [hover, setHover] = useState<{ name: string; x: number; y: number } | null>(null);
+  // Perda de contexto WebGL em runtime (A10): aviso acessível + retomada
+  // no restore, em vez de cena congelada sem explicação.
+  const [contextLost, setContextLost] = useState(false);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -145,6 +149,11 @@ export default function CityScene() {
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.setAttribute("aria-label", "Cidade 3D navegável: altura e cor dos prédios mostram consumo de energia e ocupação");
     container.appendChild(renderer.domElement);
+    const pararDeObservarContexto = observarContextoWebgl(
+      renderer.domElement,
+      () => setContextLost(true),
+      () => setContextLost(false),
+    );
 
     const scene = new THREE.Scene();
     scene.background = skyColorFor(12);
@@ -411,6 +420,7 @@ export default function CityScene() {
 
     return () => {
       disposed = true;
+      pararDeObservarContexto();
       cancelAnimationFrame(raf);
       observer.disconnect();
       renderer.domElement.removeEventListener("pointermove", onPointerMove);
@@ -453,6 +463,16 @@ export default function CityScene() {
         role="application"
         aria-label="Cidade 3D navegável — arraste para girar, role para zoom, clique num prédio para ver o detalhe"
       />
+      {contextLost ? (
+        <div className="scene-fallback" role="status">
+          <h2>Visualização 3D pausada</h2>
+          <p>
+            O navegador interrompeu o contexto WebGL (GPU ou driver). A cena
+            volta sozinha se o contexto for restaurado; enquanto isso, os
+            KPIs, os filtros e a tabela abaixo continuam com os mesmos dados.
+          </p>
+        </div>
+      ) : null}
       <div className="scene-clock" aria-live="polite">
         <div className="clock-time">{formatHour(hour)}</div>
         <div className="clock-period">{periodLabel(hour)}</div>

@@ -32,7 +32,7 @@ não um vazamento.
 | 5 | Clickjacking / framing (A02 — misconfiguration) | O Pages não permite header, então `frame-ancestors` **não** vai para a meta CSP (na meta ele é ignorado e gera aviso no console — A39). Compensação real: frame-buster em JS (`src/main.tsx`) com try/catch silencioso | Leitura real do console (0 mensagens); teste manual em iframe |
 | 6 | CSP fraca / recurso externo comprometido (A02) | CSP via `<meta>` restritiva (`default-src 'self'` etc.); **nenhuma** dependência externa no HTML — fontes, scripts e estilos são empacotados localmente | Ler `index.html`; 0 URLs externas |
 | 7 | Workflow comprometido (A34) | Actions fixadas por SHA + `actions.lock` verificado no CI; zizmor auditando workflows; nenhum workflow processa texto não confiável (sem `pull_request_target`, sem interpolar `github.event` em shell); permissões mínimas por job; `persist-credentials: false` nos checkouts | CI verde; `grep pull_request_target` vazio |
-| 8 | Dado inconsistente quebra o app (A10 — condições excepcionais) | Schema Zod estrito na carga do dado (fail-closed); funções puras totais (entrada inválida vira clamp/fallback, nunca exceção); fallback gracioso sem WebGL; testes adversários | `tests/adversario.test.ts` verde |
+| 8 | Dado inconsistente quebra o app (A10 — condições excepcionais) | Schema Zod estrito na carga do dado (fail-closed); funções puras totais (entrada inválida vira clamp/fallback, nunca exceção); fallback gracioso sem WebGL e com contexto WebGL perdido (aviso acessível + retomada, 14/12/2026); testes adversários | `tests/adversario.test.ts` e `tests/contexto-webgl.test.ts` verdes |
 | 9 | Dado de exemplo confundido com dado real | Rótulo "Dados de exemplo (fictícios)" no header, no footer e no README; metodologia documentada; nenhum número apresentado como medição | Revisão visual |
 | 10 | Console com mensagem = integridade duvidosa (A39) | Verificação por leitura real do console com Playwright headless (job `console` no CI + `npm run console-check` local); 0 mensagens no carregamento e na interação | Job `console` verde; log com 0 mensagens |
 | 11 | Runtime desatualizado (A32) | Node pinado em 24.24.0 (`engines` + CI `setup-node`); versão com o patch de segurança de 09/dez/2026 | `node --version` ≥ 24.24.0 no CI |
@@ -111,13 +111,13 @@ Sem gap importante; melhorias aplicadas:
 - **Gap 5.3:** avisos ignorados do console-check sanitizados contra log
   injection, igual aos registrados.
 
-## Cobertura por catálogo de ameaças (A57–A64) — 13/12/2026
+## Cobertura por catálogo de ameaças (A57–A64) — 13/12/2026, revisada em 14/12/2026 (frente 1, bloco A)
 
 Fechamento da auditoria integral: cobertura declarada **por catálogo e por
 superfície**, nunca absoluta. Catálogos: OWASP Top10 2025/ASVS 5/API 2023/
 LLM+Agentic 2026/MCP, MITRE ATT&CK/ATLAS, CWE Top25 2025, NIST CSF2/SSDF/
 AI RMF, CIS v8.1, CISA KEV, STRIDE/LINDDUN, SLSA v1.2, LGPD/ANPD.
-Superfície deste repo: web.
+Superfície deste repo: web estática (React/three.js no GitHub Pages) com dados sintéticos validados por schema e busca local. Sem backend, sem conta, sem dado pessoal real, sem chamada externa.
 Nível ASVS (A58): L1 aplicável (estático/sem login). Achado mapeia ASVS+OWASP+CWE.
 Evidência automatizada presente: Gitleaks+TruffleHog `--results=verified,unknown` (action injeta `--fail`; repetir a flag quebra o CLI — provado em log 13/12); SBOM CycloneDX em CI; ZAP baseline agendado; fuzz em CI; uptime horário Pages (A28); console silencioso A39 em CI.
 KEV∩inventário (A60): catálogo CISA KEV 2026.12.11 (11/12/2026) × alertas
@@ -134,42 +134,42 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | # | Ameaça (catálogo) | Aplicação | Prevenção/detecção/teste/evidência ou motivo do N/A |
 |---|---|---|---|
 | 1 | Broken Access Control/IDOR/BOLA | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
-| 2 | Misconfiguration/headers/CSP | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 3 | Supply chain/pacote malicioso | aplicável | controles da baseline + evidência em CI (ver acima) |
+| 2 | Misconfiguration/headers/CSP | aplicável | Prevenção: dados sintéticos gerados e validados por Zod (src/lib/data.ts), busca com teto de 80 caracteres (src/lib/store.ts). Detecção: fuzz do modelo (fuzz/fuzz-model.ts) e CodeQL/Semgrep. Teste/evidência: tests/data.test.ts, model.test.ts e adversario.test.ts. |
+| 3 | Supply chain/pacote malicioso | aplicável | Prevenção: package-lock.json com npm ci; three.js só no cliente. Detecção: Trivy, Socket, dependency-review e Dependabot npm+actions. Teste/evidência: jobs trivy/socket/dependency-review em ci.yml. |
 | 4 | Injection | N/A | superfície inexistente neste repo (backend/ia/mcp) — nunca por improbabilidade |
-| 5 | XSS | aplicável | controles da baseline + evidência em CI (ver acima) |
+| 5 | XSS | aplicável | Prevenção: React sem dangerouslySetInnerHTML, CSP script-src 'self' e connect-src 'self', frame-buster em src/main.tsx. Detecção: console-check via CDP e ZAP. Teste/evidência: job console em ci.yml e tests/App.test.tsx. |
 | 6 | SSRF | N/A | superfície inexistente neste repo (backend/mcp) — nunca por improbabilidade |
 | 7 | Auth quebrada/credential stuffing | N/A | superfície inexistente neste repo (auth) — nunca por improbabilidade |
-| 8 | Phishing/deepfake IA (humano) | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 9 | Segredo vazado | aplicável | controles da baseline + evidência em CI (ver acima) |
+| 8 | Phishing/deepfake IA (humano) | aplicável | Prevenção: visualização pública sem login, sem pedido de credencial ou pagamento. Detecção: canário A49 nominal e security.txt público. Teste/evidência: canary-trava.yml e SECURITY.md. |
+| 9 | Segredo vazado | aplicável | Prevenção: nenhum segredo no cliente; dados são sintéticos e públicos. Detecção: Gitleaks + TruffleHog e pre-commit. Teste/evidência: job gitleaks em ci.yml com .gitleaks.toml useDefault. |
 | 10 | Crypto fraca/JWT | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
 | 11 | Desserialização/upload/path traversal | N/A | superfície inexistente neste repo (backend/desktop/mcp) — nunca por improbabilidade |
 | 12 | XXE/zip-slip | N/A | superfície inexistente neste repo (backend/desktop) — nunca por improbabilidade |
-| 13 | Rate limit/custo/DoS | N/A | superfície inexistente neste repo (backend/ia/mcp) — nunca por improbabilidade |
+| 13 | Rate limit/custo/DoS | aplicável | Prevenção: dataset fixo e limitado, busca com teto, pixelRatio limitado a 2 e dispose completo da cena — sem servidor para sobrecarregar. Detecção: fuzz do modelo com entradas extremas. Teste/evidência: fuzz/fuzz-model.ts e model.test.ts; FPS em aparelho fraco é gap declarado na matriz. |
 | 14 | Prompt injection | N/A | superfície inexistente neste repo (ia/mcp) — nunca por improbabilidade |
 | 15 | Excessive agency/tool misuse MCP | N/A | superfície inexistente neste repo (ia/mcp) — nunca por improbabilidade |
 | 16 | Tool poisoning/memória/RAG | N/A | superfície inexistente neste repo (ia/mcp) — nunca por improbabilidade |
 | 17 | Vazamento prompt/PII em LLM | N/A | superfície inexistente neste repo (ia/mcp) — nunca por improbabilidade |
 | 18 | Modelo ML malicioso/pickle | N/A | superfície inexistente neste repo (ia/ml) — nunca por improbabilidade |
-| 19 | CI/CD poisoning/PPE | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 20 | Conta bot/GitHub roubada | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 21 | KEV sem patch | aplicável | controles da baseline + evidência em CI (ver acima) |
+| 19 | CI/CD poisoning/PPE | aplicável | Prevenção: actions por SHA + actions.lock, permissões mínimas, sem pull_request_target. Detecção: zizmor, Scorecard e lockfile em CI. Teste/evidência: jobs zizmor/lockfile em ci.yml. |
+| 20 | Conta bot/GitHub roubada | aplicável | Prevenção: publicação só pelo pages.yml; CODEOWNERS define dono. Detecção: canário A49, uptime e ZAP. Teste/evidência: INCIDENT-RESPONSE.md. |
+| 21 | KEV sem patch | aplicável | Prevenção: lockfile congelado e npm ci reproduzível. Detecção: Trivy + Dependabot npm/actions e KEV×inventário acima; alinhamento three/vite com o bloco aguarda validação registrada. Teste/evidência: job trivy em ci.yml. |
 | 22 | Container/K8s privilegiado | N/A | superfície inexistente neste repo (docker/k8s) — nunca por improbabilidade |
 | 23 | Cloud IAM/rede exposta | N/A | superfície inexistente neste repo (cloud/k8s) — nunca por improbabilidade |
 | 24 | IoT credencial/OTA/debug | N/A | superfície inexistente neste repo (iot) — nunca por improbabilidade |
 | 25 | Mobile storage/pinning | N/A | superfície inexistente neste repo (mobile) — nunca por improbabilidade |
 | 26 | Desktop auto-update/segredo binário | N/A | superfície inexistente neste repo (desktop) — nunca por improbabilidade |
-| 27 | Insider/offboarding | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 28 | Físico: tela/dispositivo | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 29 | Privacidade/LGPD/RIPD | N/A | superfície inexistente neste repo (auth/backend/dados) — nunca por improbabilidade |
+| 27 | Insider/offboarding | aplicável | Prevenção: mantenedor único em CODEOWNERS; nenhum dado de usuário entra no repo. Detecção: Gitleaks no histórico. Teste/evidência: dependency-review em PR. |
+| 28 | Físico: tela/dispositivo | aplicável | Prevenção: sem conta nem dado pessoal — tela exposta mostra só a cidade sintética. Detecção: não há sessão para sequestrar. Teste/evidência: dados gerados em src/lib/data.ts, sem persistência de usuário. |
+| 29 | Privacidade/LGPD/RIPD | N/A | superfície inexistente: dados sintéticos gerados no código; sem dado pessoal real nem coleta — nunca por improbabilidade |
 | 30 | Webhook replay/pagamento | N/A | superfície inexistente neste repo (pagamento) — nunca por improbabilidade |
-| 31 | Race/TOCTOU | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
-| 32 | DNS takeover/email spoof | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 33 | Localhost/dev server exposto | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 34 | Extensão editor/navegador maliciosa | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 35 | Malware que chama LLM/agente atacante | aplicável | controles da baseline + evidência em CI (ver acima) |
+| 31 | Race/TOCTOU | aplicável | Prevenção: loop de render lê o store por getState() com dispose determinístico (RAF cancelado, listeners removidos, geometries/materials/renderer descartados) e perda de contexto WebGL tratada com aviso e retomada. Detecção: teste do observador de contexto. Teste/evidência: tests/contexto-webgl.test.ts (14/12/2026) e CityScene.tsx cleanup. |
+| 32 | DNS takeover/email spoof | aplicável | Prevenção: site no github.io padrão, sem domínio próprio nem DNS do projeto. Detecção: uptime.yml e canário A49. Teste/evidência: ausência de CNAME no repo. |
+| 33 | Localhost/dev server exposto | aplicável | Prevenção: vite.config.ts só porta/strictPort, sem host — dev server em loopback. Detecção: revisão de config e zizmor. Teste/evidência: config conferida na auditoria 14/12/2026. |
+| 34 | Extensão editor/navegador maliciosa | aplicável | Prevenção: CSP script-src 'self' e connect-src 'self' limitam injeção de extensão. Detecção: console-check via CDP. Teste/evidência: job console em ci.yml. |
+| 35 | Malware que chama LLM/agente atacante | aplicável | Prevenção: sem LLM/agente; busca do usuário é texto filtrado com teto, nunca instrução. Detecção: fuzz do modelo/busca. Teste/evidência: tests/adversario.test.ts. |
 | 36 | Data poisoning/backdoor | N/A | superfície inexistente neste repo (ia/ml) — nunca por improbabilidade |
 | 37 | Roubo de modelo/inferência | N/A | superfície inexistente neste repo (ia) — nunca por improbabilidade |
 | 38 | Backup/ransomware/restore | N/A | superfície inexistente neste repo (backend/dados) — nunca por improbabilidade |
-| 39 | Log forjado/ausente | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
-| 40 | Licença/acessibilidade/performance | aplicável | controles da baseline + evidência em CI (ver acima) |
+| 39 | Log forjado/ausente | N/A | superfície inexistente: sem servidor nem log central; nada do usuário é registrado — nunca por improbabilidade |
+| 40 | Licença/acessibilidade/performance | aplicável | Prevenção: tabela acessível como equivalente completo do 3D, KPIs em texto, aria-label na cena e aviso role=status sem WebGL ou com contexto perdido. Detecção: console silencioso via CDP e ZAP. Teste/evidência: tests/App.test.tsx e docs/MATRIZ-TESTES.md (axe/visual como gaps declarados). |
