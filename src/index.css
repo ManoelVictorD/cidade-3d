@@ -728,3 +728,6 @@ table.data th.num {
     height: 360px;
   }
 }
+
+/* Personalidade onda 2 (16/12/2026): mapa de bairro — grade de quarteirões no fundo. */
+body{background-image:linear-gradient(rgba(15,42,67,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,42,67,.05) 1px,transparent 1px);background-size:44px 44px}
