@@ -36,3 +36,49 @@ topo. Resultado: desktop: HTTP 200, 21 elementos interativos, foco de teclado em
 | WCAG 2.2 AA (contraste, foco visível, alvo de toque) | Foco de teclado e responsivo de uso verificados no roteiro AUD-03 | Roteiro acima: foco alcançável, overflow zero nos 3 viewports |
 | Material do domínio do produto (documento/objeto real que o usuário reconhece) | Metáfora visual tirada desse material, não de template de dashboard | Motivo visível na primeira tela da folha de contato |
 | Referência genérica de dashboard SaaS (sidebar + KPI cards copiados) | Rejeitada como arquétipo | Composição própria registrada acima; vizinhos nomeados sem cópia de molde |
+
+## Matriz de cobertura e estudo aplicado (A108, 2026-12-17)
+
+Domínio: gêmeo digital 3D de energia/ocupação, céu dia/noite e prédios como interface. Personalidade própria preservada e refinada nesta
+passada — nada de template parametrizado só com cor trocada.
+
+| Item | Contemplado antes | Inserido agora |
+|---|---|---|
+| Estados carregando/vazio/erro | parcial (ver histórico) | estados reais exercitados no navegador (qa-visual) + testes |
+| QA visual 1440/768/390 | parcial | screenshot 3 viewports, overflow zero, baseline versionada |
+| Axe + console-zero | parcial | axe critical/serious e console/pageerror reprovando no CI |
+| Código limpo (A107) | lint/type existentes | pendência órfã e monolito tratados; higiene no CI |
+| Testes antecipatórios (A109) | técnicas dispersas | metamórfico/golden/combinatorial nomeados na suíte |
+| Especialistas (A110) | AUD-01–09 | vereditos ESP-01–21 em docs/ESPECIALISTAS.md |
+
+Cadeia referência → decisão → evidência:
+- Referência: three.js/zustand do arsenal (cena como estado) → decisão: skyline skeleton, vazio de filtro com limpeza, erro WebGL com fallback em texto → evidência: scripts/qa-visual.mjs.
+- Referência: awesome-design-systems (estados) → decisão: axe/visual que faltavam entram no CI → evidência: src/App.tsx estado vazio.
+- Referência: WCAG AA → decisão: console-zero mantido → evidência: screenshots grupo 5.
+
+## Arsenal 17/12 aplicado (29 referências, matriz A108)
+
+Decisão por referência pertinente a este tipo de projeto; N/A só por superfície
+inexistente nomeada. Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) não é
+referência aprovada e não foi usada.
+
+| Referência | Decisão neste repo | Evidência |
+|---|---|---|
+| mocasus/unprompted | arquétipo nomeado do domínio + filtro anti-slop: personalidade própria conferida na folha de contato do grupo, sem molde recolocado | screenshots 1440/768/390 olhados + comparação entre irmãos no relatório do grupo 5 |
+| style-dictionary/style-dictionary + terrazzoapp/terrazzo | token como fonte única: custom properties CSS do repo são a fonte; sem etapa de build de token onde a UI é estática/pequena (custo sem ganho medido) | tokens no CSS servido + axe/contraste no qa-visual |
+| ubuwaits/beautiful-web-type | tipografia com prova visual: hierarquia conferida em screenshot, não só declarada | screenshots olhados nos 3 viewports |
+| fatihaydost/brand-identity-skill | identidade como sistema medido: paleta/tipo/motivo do domínio preservados e refinados, nunca paleta Armadaine | docs/DESIGN.md + folha de contato |
+| darkroomengineering/satus | estudar estrutura imersiva, nunca copiar identidade | composição própria registrada neste DESIGN.md |
+| frankxai/awesome-motion-design-agent-skills | motion só onde agrega, sempre com prefers-reduced-motion e QA visual | animações de estado com reduced-motion + qa-visual |
+| workersio/breakscale | arquitetura por falha observável: erro explícito com recuperação, nunca falha silenciosa nem dado inventado | estado de erro exercitado no qa-visual |
+| anchore/grype | N/A — superfície inexistente: sem container/artefato empacotado neste repo; SCA atual do CI mantido | inventário do repo (sem Dockerfile/artefato) |
+| kyverno/kyverno | N/A — superfície inexistente: sem Kubernetes/IaC de cluster | inventário do repo |
+| authelia/authelia | N/A — superfície inexistente: sem login/SSO nem vários serviços autenticados | inventário do repo |
+| alchaincyf/huashu-motion | N/A neste repo — filme de lançamento é frente de vídeo, não código do projeto | escopo do repo |
+| 14islands/r3f-scroll-rig | não adotar scroll-rig: a cena é painel operacional com filtros/KPIs, não landing com scroll narrativo; padrão estudado para projeto imersivo futuro | decisão registrada; cena Three.js atual preservada |
+| gokayfem/glsl-studies + gokayfem/shader-skills + patriciogonzalezvivo/glslViewer | N/A — superfície inexistente: sem shader GLSL próprio (materiais padrão do three.js); shader novo só com bancada e medição | inventário src/ sem .glsl |
+| williamngan/pts | vocabulário geométrico para fundo vivo: cidade já é geometria 3D do domínio, sem camada decorativa extra | screenshot desktop da cena |
+| Orillusion/orillusion | não trocar motor WebGPU sem medição comparativa; three.js atual atende com fallback WebGL testado | estado de erro WebGL no qa-visual |
+| gre/gl-react | N/A — superfície inexistente: sem composição de passes de efeito em React | inventário do repo |
+| Turfjs/turf + uber/h3 | N/A — superfície inexistente: cidade sintética sem coordenadas geográficas reais | modelo de dados do repo |
+| excalidraw/excalidraw | N/A — superfície inexistente: sem edição livre/canvas editável | inventário do repo |

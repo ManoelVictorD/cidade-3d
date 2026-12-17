@@ -12,6 +12,7 @@ import BuildingTable from "./components/BuildingTable";
 import { BUILDING_TYPES, BUILDING_TYPE_LABELS, CITY_DATA } from "./lib/data";
 import {
   computeKpis,
+  filterBuildings,
   formatHour,
   formatKw,
   formatKwh,
@@ -50,6 +51,7 @@ export default function App() {
     return () => window.clearInterval(id);
   }, [playing]);
 
+  const filtrados = filterBuildings(CITY_DATA.buildings, { types: typeFilter, query, onlyAboveMean }, hour);
   const night = nightMode === "auto" ? isNight(hour) : nightMode === "noite";
   const kpis = computeKpis(CITY_DATA.buildings, hour);
 
@@ -162,6 +164,19 @@ export default function App() {
             Só acima da média
           </label>
         </section>
+
+        {filtrados.length === 0 ? (
+          <section className="panel" data-estado="vazio" role="status" aria-label="Nenhum prédio no filtro">
+            <h2>Nenhum prédio corresponde a esse filtro</h2>
+            <p className="panel-sub">
+              A cidade continua aqui — só o filtro escondeu todos os prédios. Limpe a busca ou os
+              tipos para voltar a ver o bairro inteiro.
+            </p>
+            <button type="button" className="btn btn-primary" onClick={() => { setQuery(""); clearTypeFilter(); setOnlyAboveMean(false); }}>
+              Limpar filtros e ver a cidade
+            </button>
+          </section>
+        ) : null}
 
         <div className="workspace">
           <section className="scene-card" aria-label="Cidade 3D">

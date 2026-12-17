@@ -1,0 +1,30 @@
+{
+  "dir": "dist",
+  "base": "/",
+  "toolsDir": ".",
+  "entry": "index.html",
+  "keyText": "Cidade 3D",
+  "estados": {
+    "carregando": {
+      "delay": "**/assets/*.js"
+    },
+    "vazio": {
+      "steps": [
+        {
+          "fill": "input[type='search']",
+          "value": "predio-inexistente-xyz"
+        }
+      ],
+      "assertText": "Nenhum prédio corresponde a esse filtro"
+    },
+    "erro": {
+      "initScript": "() => { const orig = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function(type, ...a) { if (String(type).includes('webgl')) return null; return orig.call(this, type, ...a); }; }",
+      "assertText": "Erro: visualização 3D indisponível"
+    }
+  },
+  "baseline": "tests/visual/baseline-1440.png",
+  "maxDiffRatio": 0.045,
+  "axeMaxGraves": 0,
+  "overflowMaxPx": 1,
+  "settleMs": 700
+}

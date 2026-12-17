@@ -340,9 +340,12 @@ export default function CityScene() {
     const tmpColor = new THREE.Color();
     const nightColor = new THREE.Color("#f59e0b");
 
+    // prefers-reduced-motion: um quadro só, sem loop de animação —
+    // acessibilidade e CPU (QA visual emula reduced-motion).
+    const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const animate = () => {
       if (disposed) return;
-      raf = requestAnimationFrame(animate);
+      if (!movimentoReduzido) raf = requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
       const state = useCityStore.getState();
       const hour = normalizeHour(state.hour);
@@ -445,8 +448,8 @@ export default function CityScene() {
 
   if (webglError) {
     return (
-      <div className="scene-fallback" role="status">
-        <h2>Visualização 3D indisponível neste navegador</h2>
+      <div className="scene-fallback" data-estado="erro" role="alert">
+        <h2>Erro: visualização 3D indisponível neste navegador</h2>
         <p>
           Este navegador não oferece WebGL, necessário para renderizar a cidade em 3D.
           Os KPIs, os filtros e a tabela abaixo continuam funcionando com os mesmos dados.

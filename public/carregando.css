@@ -1,0 +1,8 @@
+
+/* Estado carregando (A95): skyline skeleton na identidade da cidade. */
+.estado-carregando{min-height:100vh;background:linear-gradient(180deg,#dbeafe,#f8fafc 55%);color:#0f172a;font-family:system-ui,sans-serif;padding:2rem 1rem}
+.estado-carregando .status{max-width:64rem;margin:0 auto;font-weight:800;font-size:1.25rem}
+.estado-carregando .linha{max-width:64rem;height:14px;border-radius:7px;margin:1rem auto 0;background:linear-gradient(90deg,#bfdbfe 25%,#facc15 50%,#bfdbfe 75%);background-size:200% 100%;animation:brilho-cidade 1.4s ease-in-out infinite}
+.estado-carregando .linha.media{width:78%}.estado-carregando .linha.curta{width:55%}
+@keyframes brilho-cidade{from{background-position:120% 0}to{background-position:-80% 0}}
+@media (prefers-reduced-motion: reduce){.estado-carregando .linha{animation:none}}
