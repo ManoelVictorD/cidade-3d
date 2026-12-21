@@ -97,3 +97,34 @@ ao vivo, 3 repeticoes por largura, console limpo e overflow zero.
 |---|---|---|
 | AUD-04 Acessibilidade/performance | PASSA | CLS medido 1024px de 0,1792 para 0,0078 (3/3 local e 3/3 ao vivo); 320=0,0021, 390=0,0022, 768=0,0066, 1280=0,0041, 1440=0,0035, teto CLS 0,1; regressao nomeada em tests/regressao-overflow-320-2026-12-21.test.ts |
 | AUD-09 Cetico independente | PASSA | Refutacao reproduzida com shifts em .type-chips/.workspace, causa corrigida na raiz e segunda verificacao independente nas 6 larguras e nas Pages ao vivo em 2026-12-21 |
+
+## Fechamento varredura semanal 2026-12-21: re-verificacao sobre bd81c0f
+
+Base auditada: HEAD remoto `bd81c0f44d36502f9d203aa267e0bfb6e235f762`
+relido ao vivo antes da medicao e antes do registro (snapshot local
+limpo e sincronizado nesse HEAD; CI desse HEAD verde nos 10 workflows
+e Pages respondendo 200). O veredito anterior tinha sido registrado
+sobre `bfeef2c`/`c64fb83` e outra frente moveu o HEAD depois
+(`054247f` CLS 1024, `bd81c0f` fechamento frente C), por isso a
+re-verificacao abaixo foi exercida de novo, do zero, sobre a arvore
+de `bd81c0f`: build local desse HEAD servido e medido no navegador
+real (Playwright/Chromium), qa-visual completo do repo e medicao
+propria de CLS/axe/contraste/toque/sobreposicao.
+
+Medido nesta passada: qa-visual verde nos 3 viewports (axe 0
+violacoes, console zero, overflow 0px, baseline visual diff 0,000%,
+estados carregando/vazio/erro exercitados); axe proprio em
+390/1024/1440 com 0 violacoes e 0 graves, contraste com 72 nos
+aprovados e 3 nos incomplete sobre o canvas (relogio e dica da cena),
+calculados a mao no pior caso de fundo: texto #f8fafc sobre
+rgb(17 24 39 / 0.85) composto sobre branco = 10,79:1 e acento
+#facc15 = 7,37:1, acima do AA; CLS 320=0,0019, 390=0,0023,
+768=0,0066, 1024=0,0078 (3/3 runs), 1280=0,0041, 1440=0,0035,
+1920=0,002, teto 0,1; performance budget medido 129298 bytes de
+157658 bytes (scripts/performance-budget.mjs, folga 28360 bytes);
+console zero em todas as larguras medidas.
+
+| Auditor | Veredito | Evidencia |
+|---|---|---|
+| AUD-04 Acessibilidade/performance | PASSA | axe 0 violacoes e 0 graves em 390/1024/1440, contraste AA com 72 nos aprovados e 3 incomplete sobre canvas calculados em 10,79:1 e 7,37:1 no pior caso, CLS medido 1024=0,0078 (3/3) e maximo 0,0078 nas 7 larguras contra teto 0,1, budget medido 129298/157658 bytes, tudo sobre o HEAD bd81c0f44d36 em 2026-12-21 |
+| AUD-09 Cetico independente | PASSA | tentativas de refutacao reais sobre bd81c0f44d36 em 2026-12-21: (1) CLS 1024 do defeito anterior re-medido 3/3 em 0,0078, sem reproduzir; (2) alvo de toque abaixo de 44px procurado nos 22 interativos das 7 larguras, unico elemento de 16px e o checkbox cujo alvo efetivo e o label de 144x44px, provado por clique na borda do label alternando o estado; (3) sobreposicao par a par entre interativos zero nas 7 larguras; (4) overflow horizontal 0px e texto cortado zero nas 7 larguras; (5) foco por teclado com outline solido de 3px nos 8 primeiros Tabs; (6) contraste incomplete do axe recalculado a mao acima do AA; segunda verificacao registrada sem defeito novo |

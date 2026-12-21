@@ -38,3 +38,25 @@ superfície inexistente nomeada.
 
 Reverificação: reauditoria mecânica `--only cidade-3d` e CI do novo HEAD após o push;
 divergência reabre o departamento na mesma frente (ciclo reprovar→corrigir→publicar→CI→reauditar).
+
+## Fechamento varredura semanal 2026-12-21 (re-amarracao de HEAD)
+
+Os vereditos ESP-01-21 acima foram registrados sobre a base
+`bfeef2c7986d`; outra frente moveu o HEAD depois (`c64fb83` toque
+44px, `054247f` CLS 1024, `bd81c0f` fechamento frente C). Esta
+secao re-amarra o fechamento ao HEAD auditado
+`bd81c0f44d36502f9d203aa267e0bfb6e235f762`, relido ao vivo com
+snapshot local limpo e sincronizado, CI desse HEAD verde e Pages
+200, sem apagar o historico acima. Departamentos exercidos de novo
+nesta passada sobre essa arvore: ESP-15 Performance (CLS medido
+1024=0,0078 em 3/3 runs e maximo 0,0078 nas 7 larguras, teto 0,1;
+budget medido 129298/157658 bytes), ESP-16 Acessibilidade (axe 0
+violacoes em 390/1024/1440, contraste AA 72 nos aprovados e 3
+incomplete sobre canvas calculados em 10,79:1 e 7,37:1 no pior
+caso, foco de teclado com outline de 3px, alvo de toque efetivo
+minimo de 44px incluindo o label do checkbox de 144x44px provado
+por clique), ESP-07 Mobile e ESP-04 Front-end (overflow 0px,
+sobreposicao zero e console zero nas 7 larguras 320-1920,
+qa-visual verde com baseline diff 0,000%). Vereditos detalhados e
+tentativas de refutacao cetica em docs/AUDITORIA-ESPECIALIZADA.md,
+secao de fechamento da varredura semanal 2026-12-21 sobre bd81c0f.
