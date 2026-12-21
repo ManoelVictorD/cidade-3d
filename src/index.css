@@ -731,3 +731,18 @@ table.data th.num {
 
 /* Personalidade onda 2 (16/12/2026): mapa de bairro — grade de quarteirões no fundo. */
 body{background-image:linear-gradient(rgba(15,42,67,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,42,67,.05) 1px,transparent 1px);background-size:44px 44px}
+
+/* Auditoria especializada 2026-12-21 (AUD-02/A149): em 320px o campo de
+   busca estourava 16px (input até 336) e em 1024px sobrepunha o botão
+   Residencial, porque o input flexível não encolhia abaixo do tamanho
+   intrínseco. Busca e input encolhem de verdade e os chips quebram. */
+.filters .search { flex: 1 1 260px; min-width: 0; }
+.filters input[type="search"] { min-width: 0; width: 100%; min-height: 44px; }
+.type-chips { min-width: 0; }
+.chip { min-height: 44px; }
+@media (max-width: 480px) {
+  .main { padding: 14px 12px 24px; }
+  .header { padding: 16px 12px 14px; }
+  .filters { padding: 12px; }
+  .filters .search { flex-basis: 100%; }
+}
