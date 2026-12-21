@@ -754,3 +754,21 @@ h1,h2,h3,.kpi-value{font-family:"Space Grotesk","Fonte Fallback","Inter",system-
 .play-btn{width:44px;height:44px}
 .hour-bar input[type="range"]{min-height:44px}
 .skip-link{min-height:44px}
+/* 2026-12-21 refutacao AUD-09/AUD-04: CLS 0,179 em 1024px. Os chips
+   medem 660px na fonte fallback e 685px na Inter; em 1024px isso
+   cruzava o limiar de quebra do flex e jogava .type-chips para a
+   segunda linha apos a troca de fonte. Ate 1044px o layout final ja
+   e busca em linha propria, entao o estado inicial nasce igual ao
+   final; a largura dos chips fica reservada na medida final. */
+.type-chips{min-width:min(685px,100%)}
+@media (max-width:1044px){.filters .search{flex-basis:100%}}
+/* 2026-12-21 auditoria quintupla (AUD-09 refutou AUD-04): CLS 0,1792
+   em 1024px. Na troca da fonte fallback para Inter os chips alargavam
+   (660px para 685px) e quebravam de linha, empurrando o workspace.
+   Abaixo de 1240px o layout dos filtros e deterministico, independente
+   da fonte: busca e checkline na primeira linha, chips em linha
+   propria de largura total. Nada muda de linha quando a fonte chega. */
+@media (max-width: 1240px) {
+  .filters .checkline { order: 2; }
+  .filters .type-chips { order: 3; flex: 1 1 100%; }
+}

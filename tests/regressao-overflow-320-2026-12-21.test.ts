@@ -31,3 +31,25 @@ describe('alvo de toque 44px (varredura semanal 2026-12-21)', () => {
     expect(css).toContain('.play-btn{width:44px;height:44px}');
   });
 });
+
+describe('CLS 1024px (refutacao AUD-09, 2026-12-21)', () => {
+  it('busca nasce em linha propria ate 1044px, igual ao layout final', () => {
+    expect(css).toContain('@media (max-width:1044px){.filters .search{flex-basis:100%}}');
+  });
+  it('largura dos chips reservada na medida final da Inter', () => {
+    expect(css).toContain('.type-chips{min-width:min(685px,100%)}');
+  });
+});
+
+describe('CLS 1024px (auditoria quintupla 2026-12-21, AUD-09/AUD-04)', () => {
+  it('chips em linha propria deterministica abaixo de 1240px', () => {
+    // Sem isto, na troca de fonte os chips alargavam e quebravam de
+    // linha em 1024px (CLS medido 0,1792, teto 0,1).
+    expect(css).toMatch(
+      /@media \(max-width: 1240px\) \{[\s\S]*\.filters \.type-chips \{ order: 3; flex: 1 1 100%; \}/,
+    );
+    expect(css).toMatch(
+      /@media \(max-width: 1240px\) \{[\s\S]*\.filters \.checkline \{ order: 2; \}/,
+    );
+  });
+});

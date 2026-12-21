@@ -61,3 +61,30 @@ horizontal, console e qa-visual do repo (axe, estados, baseline).
 | AUD-01 Design/personalidade | PASSA | Personalidade mapa de bairro conferida na folha de contato e no detector de semelhanca semanal: maior score contra qualquer irmao 0,51 (teto de alerta 0,55, arquétipo 0,70), vizinhos nomeados em docs/DESIGN.md; a cena 3D e a interface, nao hero generico nem molde recolocado; screenshot 1440 olhado nesta passada |
 | AUD-02 Layout visual | PASSA | Layout medido nas 5 larguras 320/390/768/1024/1440: sobreposicao entre interativos zero (input de busca x botao Residencial em w1024 sem contato: input ate 983px, Residencial em linha propria 647-691px), overflow horizontal 0px, texto cortado zero, screenshot topo/fim olhados; alvo de toque corrigido para 44px nesta passada (chips mediam 32px) com regressao em tests/regressao-overflow-320-2026-12-21.test.ts e baseline 1440 atualizada apos revisao visual |
 | AUD-09 Cetico | PASSA | Refutacao cetica independente tentada em 4 frentes: (1) sobreposicao input x Residencial w1024 re-medida par a par nos 22 interativos, nao reproduziu; (2) alvo de toque abaixo de 44px reproduziu (chips 32px, play 40px, skip-link 42px) e foi corrigido na mesma passada, re-medido em 44px; (3) texto cortado por scrollWidth maior que clientWidth, zero ocorrencias; (4) personalidade generica refutada pelo score de semelhanca 0,51 e pelo motivo mapa de bairro; qa-visual completo verde (axe 0 graves, console zero, estados carregando/vazio/erro) |
+
+## Refutacao AUD-09 e re-verificacao AUD-04 - 2026-12-21 (CLS 1024)
+
+Base: HEAD remoto `c64fb83c0d812ccc15d924fa276985d948ededb8` relido ao
+vivo antes da correcao (quota GitHub 3924/5000 restantes). O cetico
+AUD-09 refutou o PASSA anterior: CLS em 1024px de 0,179 local
+espelhado (3/3 runs) e 0,268 interceptado nas Pages, acima do teto
+0,1, com shifts em .type-chips/.workspace; a frente tinha medido
+depois so 390/768/1440. Reproduzido local servindo a interface real
+(build do HEAD base): CLS 1024 de 0,158/0,179/0,179.
+
+Causa raiz: os chips medem 660px na fonte fallback e 685px na Inter.
+Em 1024px a largura interna dos filtros e 944px: com 660px os chips
+cabiam ao lado da busca encolhida e, apos a troca de fonte, com
+685px quebravam para a segunda linha, deslocando .workspace.
+
+Correcao (identidade, overflow 320 e fallback metrico preservados):
+ate 1044px a busca nasce em linha propria, que ja era o layout
+final nessa faixa, e a largura de .type-chips fica reservada em
+min(685px,100%), a medida final. Regressao nomeada CLS 1024 em
+tests/regressao-overflow-320-2026-12-21.test.ts.
+
+Re-verificacao local (interface real servida, 3 runs por largura,
+screenshot 1024 olhado, console limpo em todas):
+CLS 320: 0,002; 390: 0,0022; 768: 0,0066; 1024: 0,0078 (3/3);
+1280: 0,0041; 1440: 0,0035; 1920: 0,002. Overflow horizontal 0 nas
+sete larguras. AUD-04 PASSA na re-verificacao pos-refutacao.
