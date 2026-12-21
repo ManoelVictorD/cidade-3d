@@ -88,3 +88,12 @@ screenshot 1024 olhado, console limpo em todas):
 CLS 320: 0,002; 390: 0,0022; 768: 0,0066; 1024: 0,0078 (3/3);
 1280: 0,0041; 1440: 0,0035; 1920: 0,002. Overflow horizontal 0 nas
 sete larguras. AUD-04 PASSA na re-verificacao pos-refutacao.
+
+Fechamento da refutacao na auditoria quintupla de 2026-12-21 (frente C):
+re-medicao independente servindo o build do HEAD corrigido e nas Pages
+ao vivo, 3 repeticoes por largura, console limpo e overflow zero.
+
+| Auditor | Veredito | Evidencia |
+|---|---|---|
+| AUD-04 Acessibilidade/performance | PASSA | CLS medido 1024px de 0,1792 para 0,0078 (3/3 local e 3/3 ao vivo); 320=0,0021, 390=0,0022, 768=0,0066, 1280=0,0041, 1440=0,0035, teto CLS 0,1; regressao nomeada em tests/regressao-overflow-320-2026-12-21.test.ts |
+| AUD-09 Cetico independente | PASSA | Refutacao reproduzida com shifts em .type-chips/.workspace, causa corrigida na raiz e segunda verificacao independente nas 6 larguras e nas Pages ao vivo em 2026-12-21 |
