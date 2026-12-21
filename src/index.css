@@ -734,9 +734,8 @@ body{background-image:linear-gradient(rgba(15,42,67,.05) 1px,transparent 1px),li
 
 /* 2026-12-21 AUD-02/A149: busca/input encolhem (overflow 320, sobreposição 1024). */
 .filters .search { flex: 1 1 260px; min-width: 0; }
-.filters input[type="search"] { min-width: 0; width: 100%; min-height: 44px; }
+.filters input[type="search"] { min-width: 0; width: 100%; }
 .type-chips { min-width: 0; }
-.chip { min-height: 44px; }
 @media (max-width: 480px) {
   .main { padding: 14px 12px 24px; }
   .header { padding: 16px 12px 14px; }

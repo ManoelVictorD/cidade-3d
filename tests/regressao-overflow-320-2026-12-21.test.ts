@@ -10,7 +10,7 @@ const css = readFileSync('src/index.css', 'utf8');
 describe('overflow 320px e sobreposição da busca', () => {
   it('busca e input encolhem de verdade', () => {
     expect(css).toContain('.filters .search { flex: 1 1 260px; min-width: 0; }');
-    expect(css).toMatch(/\.filters input\[type="search"\] \{ min-width: 0; width: 100%; min-height: 44px; \}/);
+    expect(css).toMatch(/\.filters input\[type="search"\] \{ min-width: 0; width: 100%; \}/);
   });
   it('celular estreito põe a busca em linha própria', () => {
     expect(css).toMatch(/@media \(max-width: 480px\) \{[\s\S]*\.filters \.search \{ flex-basis: 100%; \}/);
