@@ -23,3 +23,11 @@ describe('CLS tablet (troca de fonte)', () => {
     expect(css).toContain('size-adjust:90%');
   });
 });
+
+describe('alvo de toque 44px (varredura semanal 2026-12-21)', () => {
+  it('chips, botoes segmentados e busca tem altura minima de 44px', () => {
+    expect(css).toContain('.chip,.seg button,.btn{min-height:44px}');
+    expect(css).toContain('.filters input[type="search"]{min-height:44px}');
+    expect(css).toContain('.play-btn{width:44px;height:44px}');
+  });
+});

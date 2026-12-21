@@ -746,3 +746,11 @@ body{background-image:linear-gradient(rgba(15,42,67,.05) 1px,transparent 1px),li
 @font-face{font-family:"Fonte Fallback";src:local("Arial"),local("DejaVu Sans");size-adjust:90%}
 body{font-family:"Inter","Fonte Fallback",system-ui,sans-serif}
 h1,h2,h3,.kpi-value{font-family:"Space Grotesk","Fonte Fallback","Inter",system-ui,sans-serif}
+/* 2026-12-21 varredura semanal AUD-02/A149: alvo de toque minimo 44px
+   (chips/botoes medidos em 32px na re-verificacao cetica w390/w1024). */
+.chip,.seg button,.btn{min-height:44px}
+.filters input[type="search"]{min-height:44px}
+.checkline{min-height:44px}
+.play-btn{width:44px;height:44px}
+.hour-bar input[type="range"]{min-height:44px}
+.skip-link{min-height:44px}

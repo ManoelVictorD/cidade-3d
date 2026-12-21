@@ -1,8 +1,8 @@
 {
-  "budgetBytes": 123430,
-  "measuredBytes": 98744,
-  "measuredAt": "2026-12-16",
-  "measuredHead": "30ad0f3b2abac76a49ee597c77d7f2ae405457da",
+  "budgetBytes": 157658,
+  "measuredBytes": 126126,
+  "measuredAt": "2026-12-21",
+  "measuredHead": "bfeef2c7986d3603e821a38257e6252f8e8d53be",
   "factor": 1.25,
   "directories": [
     "docs",
@@ -10,9 +10,9 @@
     "src"
   ],
   "perDirectoryBytes": {
-    "docs": 19046,
-    "public": 578,
-    "src": 79120
+    "docs": 43445,
+    "public": 1396,
+    "src": 81285
   },
-  "note": "Ratchet A86/F65: budgetBytes = measuredBytes (soma dos bytes de src/, docs/, web/ e public/ existentes na árvore do HEAD medido) x 1,25, arredondado para cima. Só sobe com medição nova registrada aqui; nunca abaixo do que já foi alcançado."
+  "note": "Ratchet A86/F65: budgetBytes = measuredBytes x 1,25 arredondado para cima. Remedido na varredura semanal 2026-12-21: docs de especialistas/auditoria e alvo de toque 44px elevaram o medido para 126126 bytes (folga anterior de 86 bytes); budget elevado somente com esta medicao registrada, nunca abaixo do ja alcancado."
 }

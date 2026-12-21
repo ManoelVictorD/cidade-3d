@@ -45,3 +45,19 @@ busca/input encolhem, chips quebram. OverflowX 0 em
 0,227 (troca de fonte) corrigido com fallback métrico: CLS local
 0,003/0,005/0,002 em 1440/768/390. Regressão em tests/.
 AUD-01/03/06/07/08 PASSA (mantidos); AUD-02/04/05/09 PASSA.
+
+## Varredura semanal 2026-12-21: re-veredito sobre o HEAD base `bfeef2c7986d`
+
+Base relida ao vivo antes desta passada (o commit desta secao avanca o
+HEAD; CI do HEAD final e snapshot sincronizado sao a prova de amarracao).
+Metodo: build local do HEAD base servido e renderizado em Chromium
+headless nas larguras 320/390/768/1024/1440, rolagem ate o fim,
+screenshot de topo e fim olhados um a um, medicao de retangulos de
+todos os 22 elementos interativos (sobreposicao par a par), overflow
+horizontal, console e qa-visual do repo (axe, estados, baseline).
+
+| Auditor | Veredito | Evidencia |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Personalidade mapa de bairro conferida na folha de contato e no detector de semelhanca semanal: maior score contra qualquer irmao 0,51 (teto de alerta 0,55, arquétipo 0,70), vizinhos nomeados em docs/DESIGN.md; a cena 3D e a interface, nao hero generico nem molde recolocado; screenshot 1440 olhado nesta passada |
+| AUD-02 Layout visual | PASSA | Layout medido nas 5 larguras 320/390/768/1024/1440: sobreposicao entre interativos zero (input de busca x botao Residencial em w1024 sem contato: input ate 983px, Residencial em linha propria 647-691px), overflow horizontal 0px, texto cortado zero, screenshot topo/fim olhados; alvo de toque corrigido para 44px nesta passada (chips mediam 32px) com regressao em tests/regressao-overflow-320-2026-12-21.test.ts e baseline 1440 atualizada apos revisao visual |
+| AUD-09 Cetico | PASSA | Refutacao cetica independente tentada em 4 frentes: (1) sobreposicao input x Residencial w1024 re-medida par a par nos 22 interativos, nao reproduziu; (2) alvo de toque abaixo de 44px reproduziu (chips 32px, play 40px, skip-link 42px) e foi corrigido na mesma passada, re-medido em 44px; (3) texto cortado por scrollWidth maior que clientWidth, zero ocorrencias; (4) personalidade generica refutada pelo score de semelhanca 0,51 e pelo motivo mapa de bairro; qa-visual completo verde (axe 0 graves, console zero, estados carregando/vazio/erro) |
