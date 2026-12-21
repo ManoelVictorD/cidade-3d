@@ -742,3 +742,7 @@ body{background-image:linear-gradient(rgba(15,42,67,.05) 1px,transparent 1px),li
   .filters { padding: 12px; }
   .filters .search { flex-basis: 100%; }
 }
+/* CLS: fallback métrico, sem salto na troca de fonte. */
+@font-face{font-family:"Fonte Fallback";src:local("Arial"),local("DejaVu Sans");size-adjust:90%}
+body{font-family:"Inter","Fonte Fallback",system-ui,sans-serif}
+h1,h2,h3,.kpi-value{font-family:"Space Grotesk","Fonte Fallback","Inter",system-ui,sans-serif}

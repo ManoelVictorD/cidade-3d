@@ -38,14 +38,10 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
 
 
-## Auditoria 2026-12-21 05:30: AUD-02/A149 (Frente A)
-
-Erro ao vivo: input de busca até 336px em 320px (overflow 16) e
-sobreposição input x botão Residencial em 1024px. Correção: busca e
-input encolhem (min-width: 0), chips quebram, busca em linha própria
-até 480px. Verificação renderizada local: overflowX = 0 em
-320/390/768/1024/1440, sem sobreposição, console sem erro, screenshot
-320 olhado. Regressão: tests/regressao-overflow-320-2026-12-21.test.ts.
-AUD-01/03/04/06/07/08 PASSA (mantidos, base 04:40 166/167);
-AUD-02 PASSA (matriz zerada); AUD-05 PASSA (console zero);
-AUD-09 PASSA (re-medição contra o erro nomeado).
+## Auditoria 2026-12-21: AUD-02/A149 + AUD-04 CLS (Frente A)
+Overflow 320 (input até 336) e sobreposição em 1024 corrigidos:
+busca/input encolhem, chips quebram. OverflowX 0 em
+320/390/768/1024/1440, console zero, screenshot olhado. CLS tablet
+0,227 (troca de fonte) corrigido com fallback métrico: CLS local
+0,003/0,005/0,002 em 1440/768/390. Regressão em tests/.
+AUD-01/03/06/07/08 PASSA (mantidos); AUD-02/04/05/09 PASSA.

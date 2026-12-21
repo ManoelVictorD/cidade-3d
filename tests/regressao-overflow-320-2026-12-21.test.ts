@@ -16,3 +16,10 @@ describe('overflow 320px e sobreposição da busca', () => {
     expect(css).toMatch(/@media \(max-width: 480px\) \{[\s\S]*\.filters \.search \{ flex-basis: 100%; \}/);
   });
 });
+
+describe('CLS tablet (troca de fonte)', () => {
+  it('fallback métrico com size-adjust presente', () => {
+    expect(css).toContain('@font-face{font-family:"Fonte Fallback"');
+    expect(css).toContain('size-adjust:90%');
+  });
+});
