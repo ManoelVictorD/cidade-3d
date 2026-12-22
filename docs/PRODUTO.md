@@ -1,4 +1,4 @@
-# Produto — Cidade 3D — Gêmeo digital de energia e ocupação
+# Produto - Cidade 3D - Gêmeo digital de energia e ocupação
 
 Gêmeo digital 3D de um bairro: altura e cor dos prédios codificam consumo de energia e ocupação, com ciclo dia/noite e slider de 24h. Dados de exemplo.
 
@@ -73,7 +73,7 @@ funcional e disfuncional for aplicado a amostra real.
 | Ciclo dia e noite com janelas acesas dos ocupados | Atrativa | A cidade respirando ensina o padrão sem ler número nenhum |
 | Câmeras aérea, rua e topo em um toque | Atrativa | Muda o ponto de vista sem exigir habilidade de navegação 3D |
 | Tabela acessível com os mesmos dados em texto | Obrigatória | Gráfico 3D sem equivalente legível exclui quem não enxerga a cena |
-| Exportação da cena como imagem para relatório | Indiferente para a maioria | Bonito para apresentar, mas a decisão acontece na cena viva |
+| Exportação da cena como imagem para relatório | Indiferente | Bonito para apresentar, mas a decisão acontece na cena viva |
 | Cadastro de prédio real com endereço e medidor dentro da demo | Reversa | Mistura dado real identificável numa demonstração feita para ser compartilhada |
 
 Regra de lançamento: funcionalidade obrigatória incompleta reprova o
