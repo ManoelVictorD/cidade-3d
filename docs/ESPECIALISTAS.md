@@ -60,3 +60,13 @@ sobreposicao zero e console zero nas 7 larguras 320-1920,
 qa-visual verde com baseline diff 0,000%). Vereditos detalhados e
 tentativas de refutacao cetica em docs/AUDITORIA-ESPECIALIZADA.md,
 secao de fechamento da varredura semanal 2026-12-21 sobre bd81c0f.
+
+## 2026-12-22 frente G (ESP-19 release/supply chain + ESP-17 higiene)
+
+- SECURITY.md: tabela de versões suportadas coerente com a versão real
+  (1.0.0, tag v1.0.0), canal de reporte e prazo de resposta conferidos, política
+  de release imutável registrada (tag nunca reescrita, correção em
+  versão nova, SBOM + SHA256SUMS + atestação de proveniência).
+- release.yml: removido o fallback com sobrescrita de artefato
+  publicado; release existente faz o workflow falhar.
+- ESP-17: gate Knip 6.57.0 no CI (npm run knip apos npm ci), knip.json com entry de scripts, testes e fuzz; baseline 2026-12-22 achou 5 exports mortos (HOURS, MIN_HOUR, MAX_HOUR, EncodingMode, NightMode), corrigidos removendo o export e mantendo o uso interno, com typecheck e 89 testes verdes; excecoes nomeadas: axe-core e pngjs carregados de forma dinamica por scripts/qa-visual.mjs.

@@ -4,8 +4,8 @@
 
 import type { Building, BuildingType } from "./data";
 
-export const MIN_HOUR = 0;
-export const MAX_HOUR = 23;
+const MIN_HOUR = 0;
+const MAX_HOUR = 23;
 
 /** Normaliza a hora para o intervalo 0–23. Aceita número ou string numérica. */
 export function normalizeHour(value: unknown): number {

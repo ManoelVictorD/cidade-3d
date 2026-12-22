@@ -17,7 +17,7 @@
 
 import { z } from "zod";
 
-export const HOURS = 24 as const;
+const HOURS = 24 as const;
 
 export const BUILDING_TYPES = [
   "residencial",

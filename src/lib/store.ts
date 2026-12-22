@@ -4,9 +4,9 @@ import { create } from "zustand";
 import type { BuildingType } from "./data";
 import { normalizeHour } from "./model";
 
-export type EncodingMode = "consumo" | "ocupacao";
+type EncodingMode = "consumo" | "ocupacao";
 // Altura codifica o modo escolhido; a cor codifica sempre o outro.
-export type NightMode = "auto" | "dia" | "noite";
+type NightMode = "auto" | "dia" | "noite";
 export type CameraPreset = "aerea" | "rua" | "topo";
 
 interface CityState {
