@@ -28,6 +28,14 @@ import {
 } from "../lib/model";
 import { useCityStore, type CameraPreset } from "../lib/store";
 import { observarContextoWebgl } from "../lib/contexto-webgl";
+import {
+  MonitorQualidadeAdaptativa,
+  classificaGpuTier,
+  particulasDoTier,
+  perfilQualidadeAdaptativa,
+  pixelRatioDoTier,
+  sondaSinaisGpu,
+} from "../lib/gpu-quality";
 
 const DAY_SKY = new THREE.Color("#bfd9f2");
 const DUSK_SKY = new THREE.Color("#f6c89f");
@@ -117,14 +125,10 @@ export default function CityScene() {
   // Sonda de WebGL durante a renderização (lazy initializer, não em
   // efeito): se não houver WebGL, o componente já nasce no fallback
   // gracioso. setState dentro do efeito é anti-padrão (react-hooks).
-  const [webglError] = useState<boolean>(() => {
-    try {
-      const probe = document.createElement("canvas");
-      return (probe.getContext("webgl2") ?? probe.getContext("webgl")) === null;
-    } catch {
-      return true;
-    }
-  });
+  // Tier de GPU medido (A169): sem WebGL, fallback visivel com a
+  // tabela e os KPIs; com GPU fraca, a cena degrada sem perder dado.
+  const [tierInicial] = useState(() => classificaGpuTier(sondaSinaisGpu()));
+  const webglError = tierInicial === "sem-webgl";
   const [hover, setHover] = useState<{ name: string; x: number; y: number } | null>(null);
   // Perda de contexto WebGL em runtime (A10): aviso acessível + retomada
   // no restore, em vez de cena congelada sem explicação.
@@ -134,9 +138,10 @@ export default function CityScene() {
     const container = containerRef.current;
     if (!container) return;
 
+    const perfil = perfilQualidadeAdaptativa(tierInicial);
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer = new THREE.WebGLRenderer({ antialias: perfil.antialias });
     } catch {
       // A sonda já provou que há WebGL; se a criação falhar mesmo assim,
       // o fallback é no DOM (nunca setState em efeito, nunca crash).
@@ -144,8 +149,8 @@ export default function CityScene() {
         "Visualização 3D indisponível: o navegador não conseguiu criar o contexto WebGL. Os KPIs, os filtros e a tabela abaixo continuam funcionando com os mesmos dados.";
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
+    renderer.setPixelRatio(pixelRatioDoTier(perfil, window.devicePixelRatio));
+    renderer.shadowMap.enabled = perfil.sombras;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.setAttribute("aria-label", "Cidade 3D navegável: altura e cor dos prédios mostram consumo de energia e ocupação");
     container.appendChild(renderer.domElement);
@@ -163,7 +168,7 @@ export default function CityScene() {
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(...CAMERA_PRESETS.aerea.target);
-    controls.enableDamping = true;
+    controls.enableDamping = perfil.rotacaoAutomatica;
     controls.dampingFactor = 0.08;
     controls.maxPolarAngle = Math.PI * 0.48;
     controls.minDistance = 40;
@@ -172,8 +177,8 @@ export default function CityScene() {
     const hemi = new THREE.HemisphereLight(0xdbeafe, 0x64748b, 0.9);
     scene.add(hemi);
     const sun = new THREE.DirectionalLight(DAY_SUN, 2.2);
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.castShadow = perfil.sombras;
+    sun.shadow.mapSize.set(perfil.mapaSombra, perfil.mapaSombra);
     sun.shadow.camera.left = -260;
     sun.shadow.camera.right = 260;
     sun.shadow.camera.top = 260;
@@ -225,8 +230,12 @@ export default function CityScene() {
       dummy.updateMatrix();
       canopies.setMatrixAt(i, dummy.matrix);
     });
-    trunks.castShadow = true;
-    canopies.castShadow = true;
+    trunks.castShadow = perfil.sombras;
+    canopies.castShadow = perfil.sombras;
+    // Arvores decorativas seguem a fracao do tier; predio (dado) nunca some.
+    const arvoresVisiveis = particulasDoTier(treePositions.length, perfil);
+    trunks.count = arvoresVisiveis;
+    canopies.count = arvoresVisiveis;
     scene.add(trunks, canopies);
 
     // Postes de luz (emissivos à noite).
@@ -267,8 +276,8 @@ export default function CityScene() {
       const mesh = new THREE.Mesh(boxGeo, mat);
       mesh.scale.set(b.width, MIN_HEIGHT_PLACEHOLDER, b.depth);
       mesh.position.set(b.x, 0, b.z);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
+      mesh.castShadow = perfil.sombras;
+      mesh.receiveShadow = perfil.sombras;
       mesh.userData.buildingId = b.id;
       scene.add(mesh);
       meshes.set(b.id, mesh);
@@ -343,8 +352,24 @@ export default function CityScene() {
     // prefers-reduced-motion: um quadro só, sem loop de animação —
     // acessibilidade e CPU (QA visual emula reduced-motion).
     const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Benchmark de frame time (A169): ajusta pixelRatio, sombra e
+    // arvores decorativas sem remontar a cena nem esconder predio.
+    const monitor = new MonitorQualidadeAdaptativa(tierInicial, (tier) => {
+      const novoPerfil = perfilQualidadeAdaptativa(tier);
+      renderer.setPixelRatio(pixelRatioDoTier(novoPerfil, window.devicePixelRatio));
+      renderer.shadowMap.enabled = novoPerfil.sombras;
+      sun.castShadow = novoPerfil.sombras;
+      const visiveis = particulasDoTier(treePositions.length, novoPerfil);
+      trunks.count = visiveis;
+      canopies.count = visiveis;
+      resize();
+    });
+    let ultimoFrame = performance.now();
     const animate = () => {
       if (disposed) return;
+      const agora = performance.now();
+      monitor.registrarFrame(agora - ultimoFrame);
+      ultimoFrame = agora;
       if (!movimentoReduzido) raf = requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
       const state = useCityStore.getState();
@@ -442,13 +467,13 @@ export default function CityScene() {
       }
     };
     // Monta uma única vez: o loop lê o store por getState().
-  }, []);
+  }, [tierInicial]);
 
   const hour = useCityStore((s) => s.hour);
 
   if (webglError) {
     return (
-      <div className="scene-fallback" data-estado="erro" role="alert">
+      <div className="scene-fallback" data-estado="erro" data-fallback-sem-webgl="true" data-gpu-tier={tierInicial} role="alert">
         <h2>Erro: visualização 3D indisponível neste navegador</h2>
         <p>
           Este navegador não oferece WebGL, necessário para renderizar a cidade em 3D.
@@ -463,6 +488,7 @@ export default function CityScene() {
       <div
         ref={containerRef}
         className="scene-wrap"
+        data-gpu-tier={tierInicial}
         role="application"
         aria-label="Cidade 3D navegável — arraste para girar, role para zoom, clique num prédio para ver o detalhe"
       />
