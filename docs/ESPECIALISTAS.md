@@ -70,3 +70,44 @@ secao de fechamento da varredura semanal 2026-12-21 sobre bd81c0f.
 - release.yml: removido o fallback com sobrescrita de artefato
   publicado; release existente faz o workflow falhar.
 - ESP-17: gate Knip 6.57.0 no CI (npm run knip apos npm ci), knip.json com entry de scripts, testes e fuzz; baseline 2026-12-22 achou 5 exports mortos (HOURS, MIN_HOUR, MAX_HOUR, EncodingMode, NightMode), corrigidos removendo o export e mantendo o uso interno, com typecheck e 89 testes verdes; excecoes nomeadas: axe-core e pngjs carregados de forma dinamica por scripts/qa-visual.mjs.
+
+## Passada ESP-08 a ESP-14 de 2026-12-25 (baseline A175)
+
+HEAD base conferido ao vivo antes da aplicação:
+`38dfba1c35661a4476fdb2ce7928e82562b0855e`. Produto: gêmeo digital 3D de bairro com consumo de energia e ocupação de exemplo. N/A só por superfície
+inexistente nomeada na própria linha; nenhum repositório pulado.
+
+| Disciplina | Veredito | Decisão e evidência |
+|---|---|---|
+| ESP-08 | N/A | sem aplicativo desktop e sem shell.openExternal; é página web com cena 3D |
+| ESP-09 | N/A | sem firmware, dispositivo ou produto IoT; os prédios são exemplo gerado, sem sensor real |
+| ESP-10 | PASSA | seção de comando de incidente acrescentada em INCIDENT-RESPONSE.md |
+| ESP-11 | N/A | sem servidor próprio, host virtual, link absoluto gerado, cache compartilhado ou redefinição de senha; publicação estática no GitHub Pages |
+| ESP-12 | PASSA | linha de base por ajuste registrada nesta seção e conferida contra index.html e src/lib |
+| ESP-13 | PASSA | PRIVACY.md ganhou direitos do art. 18, canal, gratuidade e registro; dado de exemplo sem pessoa declarado |
+| ESP-14 | PASSA | tests/tabela-decisao-esp14.test.ts executa 8/8 colunas viáveis de consumptionClass |
+
+Referências: ESP-08 Electron, abertura externa validada só para
+protocolo e destino nomeados. ESP-09 ETSI EN 303 645, item 5.2,
+política pública de divulgação de vulnerabilidade de IoT. ESP-10
+Google SRE Workbook, comando de incidente com papéis nomeados.
+ESP-11 OWASP WSTG-INPV-17, injeção no cabeçalho Host. ESP-12 NIST
+SSDF PW.9, configuração segura por padrão. ESP-13 LGPD art. 18,
+direitos do titular sem custo. ESP-14 ISTQB, item 4.2.3, tabela de
+decisão com cobertura medida pelas colunas viáveis.
+
+### Linha de base de configuração segura por padrão (ESP-12)
+
+Conferida contra o código neste HEAD. Ajuste que sair desta linha
+exige atualizar esta tabela na mesma passada.
+
+| Ajuste | Valor padrão neste produto | Por que é o padrão seguro |
+|---|---|---|
+| Rede e embutimento | CSP em index.html com script-src 'self', connect-src 'self', object-src 'none' e base-uri 'self' | script só do próprio site e sem objeto embutido |
+| Estilo | style-src 'self' com 'unsafe-inline' registrado como ajuste conhecido da interface | exceção só de estilo, sem liberar script; fica nomeada para não virar folga silenciosa |
+| Dado de exemplo | schema valida cada prédio e a série de 24 horas antes de montar a cena | prédio fora do formato não entra na cena |
+| Hora da cena | normalizeHour prende a hora de 0 a 23 e devolve 12 para entrada inválida | slider ou parâmetro adulterado não quebra a cena |
+
+### Tabela de decisão (ESP-14)
+
+consumptionClass em src/lib/model.ts: condições consumo válido, média válida e razão entre consumo e média nas faixas de até 0,5, entre 0,5 e 1,25, de 1,25 a 2 e de 2 para cima. Colunas viáveis exercidas: 8 de 8 (cada faixa, as fronteiras exatas de 0,5, 1,25 e 2, consumo não finito e média zero ou negativa). Cobertura medida: 8/8 colunas executadas em tests/tabela-decisao-esp14.test.ts.
