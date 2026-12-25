@@ -44,25 +44,39 @@
 
 ## Comando de incidente (ESP-10, 2026-12-25)
 
-Referência: Google SRE Workbook, capítulo de gestão de incidentes.
-Vale para o incidente típico deste produto: dado de exemplo apresentado como medição real, cena 3D quebrando em aparelho comum, ou site adulterado.
+A cidade é a interface: altura e cor de cada prédio mostram
+consumo de energia e ocupação ao longo de 24 horas. Incidente é a
+cena mentir, com prédio pintado na classe de consumo errada,
+slider de horário mostrando a cidade de outra hora, ou dado de
+exemplo apresentado como se fosse medição real de um prédio
+identificável.
 
-| Papel | Quem assume | Responsabilidade neste produto |
-|---|---|---|
-| Comandante do incidente | Manoel Victor Duarte, mantenedor | Abre o incidente, classifica a gravidade, decide conter, corrigir ou tirar do ar e declara o encerramento |
-| Operações | Manoel Victor Duarte, em turno separado do comando | Executa a contenção e a correção, roda os testes e confere o resultado ao vivo |
-| Comunicação | Manoel Victor Duarte, em turno separado da operação | Avisa quem usa pelo canal do SECURITY.md e pelo registro público do repositório, dizendo o que houve, o que já foi feito e o que a pessoa deve fazer |
+Quem avisa: workflow de uptime do Pages, relato pelo e-mail do
+`SECURITY.md` e quebra visual apontada na regressão de capturas.
+Declara-se incidente quando a classe exibida divergir da calculada
+por `consumptionClass` para o mesmo prédio e horário, ou quando a
+cena não carregar em aparelho comum e a página virar tela vazia.
+Divergência reproduzível em um prédio basta, porque o gestor lê a
+cor antes de ler qualquer tabela.
 
-Como é uma pessoa só, os três papéis nunca são exercidos ao mesmo
-tempo: primeiro o comando decide e registra, depois a operação
-executa, depois a comunicação avisa. Se outra pessoa entrar no
-projeto, cada papel passa a ter nome próprio nesta tabela antes de
-qualquer incidente.
+Quem responde, em turnos que não se sobrepõem, é o mantenedor
+Manoel Victor Duarte, nomeado nos três papéis abaixo.
 
-Documento vivo do estado: enquanto o incidente estiver aberto, o
-comandante mantém uma única nota datada no repositório, com hora de
-abertura, fato confirmado na fonte, gravidade, decisão tomada,
-próxima ação e hora da próxima atualização. Alerta de ferramenta não
-abre incidente sozinho: o fato é confirmado na fonte antes de
-qualquer comunicação. O encerramento exige correção publicada,
-conferência ao vivo e registro de causa e prevenção nova, se houver.
+1. Comandante do incidente: decide manter a cena com aviso ou
+   voltar à versão anterior enquanto corrige.
+2. Operações: corrige a regra em `src/lib`, confere o caso na
+   tabela de decisão, roda a suíte e republica no Pages.
+3. Comunicação: registra no repositório o que a cena mostrava de
+   errado e reforça que os prédios são exemplo gerado, sem sensor
+   nem pessoa por trás.
+
+Contenção e reversão são de publicação estática: voltar o commit
+da cena e redespachar o Pages restaura a última versão conferida,
+e nenhum dado de usuário existe para restaurar. Se a falha for de
+desempenho 3D, a contenção é reduzir o que a cena desenha sem
+mudar a regra de consumo.
+
+A nota viva do incidente fica no repositório, datada, com fato
+confirmado, decisão, próxima ação e hora da próxima atualização.
+Fecha com a cena ao vivo conferida prédio a prédio no horário do
+defeito e CI verde.
