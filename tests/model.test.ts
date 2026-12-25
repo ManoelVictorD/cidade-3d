@@ -225,6 +225,6 @@ describe("formatKw / acesso por hora", () => {
 
   it("formatKw usa pt-BR", () => {
     expect(formatKw(1234)).toBe("1.234 kW");
-    expect(formatKw(Number.NaN)).toBe("—");
+    expect(formatKw(Number.NaN)).toBe("-");
   });
 });

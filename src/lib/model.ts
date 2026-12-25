@@ -232,16 +232,16 @@ export function filterBuildings(
 
 /** Formata kW/kWh com separador de milhar pt-BR. */
 export function formatKw(value: number): string {
-  if (!Number.isFinite(value)) return "—";
+  if (!Number.isFinite(value)) return "-";
   return `${Math.round(value).toLocaleString("pt-BR")} kW`;
 }
 
 export function formatKwh(value: number): string {
-  if (!Number.isFinite(value)) return "—";
+  if (!Number.isFinite(value)) return "-";
   return `${Math.round(value).toLocaleString("pt-BR")} kWh`;
 }
 
 export function formatPct(value: number): string {
-  if (!Number.isFinite(value)) return "—";
+  if (!Number.isFinite(value)) return "-";
   return `${Math.round(value)}%`;
 }

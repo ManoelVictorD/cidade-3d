@@ -15,8 +15,8 @@ import HourlyChart from "./HourlyChart";
 const CLASS_TEXT: Record<string, string> = {
   baixo: "Consumo bem abaixo da média da cidade nesta hora.",
   "na média": "Consumo próximo da média da cidade nesta hora.",
-  alto: "Consumo acima da média da cidade nesta hora — vale investigar.",
-  "crítico": "Consumo muito acima da média da cidade nesta hora — prioridade de investigação.",
+  alto: "Consumo acima da média da cidade nesta hora, vale investigar.",
+  "crítico": "Consumo muito acima da média da cidade nesta hora, prioridade de investigação.",
 };
 
 export default function BuildingPanel() {
@@ -61,7 +61,7 @@ export default function BuildingPanel() {
         {building.areaM2.toLocaleString("pt-BR")} m²
       </p>
       <p className={`verdict ${cls}`} role="status">
-        Às {formatHour(hour)}: {formatKw(kw)} — {cls}. {CLASS_TEXT[cls]}
+        Às {formatHour(hour)}: {formatKw(kw)}, {cls}. {CLASS_TEXT[cls]}
       </p>
       <dl className="detail-rows">
         <div>

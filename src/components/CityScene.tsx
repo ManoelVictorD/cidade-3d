@@ -490,7 +490,7 @@ export default function CityScene() {
         className="scene-wrap"
         data-gpu-tier={tierInicial}
         role="application"
-        aria-label="Cidade 3D navegável — arraste para girar, role para zoom, clique num prédio para ver o detalhe"
+        aria-label="Cidade 3D navegável, arraste para girar, role para zoom, clique num prédio para ver o detalhe"
       />
       {contextLost ? (
         <div className="scene-fallback" role="status">

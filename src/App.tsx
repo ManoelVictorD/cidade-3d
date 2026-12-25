@@ -1,4 +1,4 @@
-// Cidade 3D — Gêmeo digital de energia e ocupação.
+// Cidade 3D: Gêmeo digital de energia e ocupação.
 //
 // Dor: gestor não entende consumo de energia e ocupação olhando tabela por
 // prédio. Aqui a cidade É a interface: altura e cor de cada prédio mostram
@@ -61,12 +61,12 @@ export default function App() {
         <div className="header-inner">
           <div className="header-eyebrow">Gêmeo digital · Energia &amp; Ocupação</div>
           <h1>
-            Cidade 3D <span className="accent">— o bairro que respira</span>
+            Cidade 3D <span className="accent">: o bairro que respira</span>
           </h1>
           <p className="header-sub">
             {CITY_DATA.district}: altura e cor de cada prédio mostram consumo de energia e
             ocupação. Arraste o slider de 24h e veja a cidade acordar, trabalhar e apagar as
-            luzes — sem abrir uma planilha.
+            luzes, sem abrir uma planilha.
           </p>
           <div className="header-badges">
             <span className="badge">
@@ -100,10 +100,10 @@ export default function App() {
           <div className="kpi">
             <div className="kpi-label">Maior consumo · {formatHour(hour)}</div>
             <div className="kpi-value" style={{ fontSize: 20 }}>
-              {kpis.peakBuilding ? kpis.peakBuilding.name : "—"}
+              {kpis.peakBuilding ? kpis.peakBuilding.name : "-"}
             </div>
             <div className="kpi-sub">
-              {kpis.peakBuilding ? formatKw(kpis.peakBuilding.consumptionKwh[hour] ?? 0) : "—"}
+              {kpis.peakBuilding ? formatKw(kpis.peakBuilding.consumptionKwh[hour] ?? 0) : "-"}
             </div>
           </div>
           <div className="kpi">
@@ -169,7 +169,7 @@ export default function App() {
           <section className="panel" data-estado="vazio" role="status" aria-label="Nenhum prédio no filtro">
             <h2>Nenhum prédio corresponde a esse filtro</h2>
             <p className="panel-sub">
-              A cidade continua aqui — só o filtro escondeu todos os prédios. Limpe a busca ou os
+              A cidade continua aqui, só o filtro escondeu todos os prédios. Limpe a busca ou os
               tipos para voltar a ver o bairro inteiro.
             </p>
             <button type="button" className="btn btn-primary" onClick={() => { setQuery(""); clearTypeFilter(); setOnlyAboveMean(false); }}>
@@ -265,7 +265,7 @@ export default function App() {
                   value={hour}
                   onChange={(e) => setHour(Number(e.target.value))}
                   aria-label="Hora do dia (0 a 23)"
-                  aria-valuetext={`${formatHour(hour)} — ${periodLabel(hour)}`}
+                  aria-valuetext={`${formatHour(hour)}, ${periodLabel(hour)}`}
                 />
                 <span className="hour-display" aria-live="polite">
                   {formatHour(hour)}
@@ -334,9 +334,9 @@ export default function App() {
 
       <footer className="footer">
         <div className="footer-inner">
-          <strong>Cidade 3D</strong> — gêmeo digital de energia e ocupação.{" "}
+          <strong>Cidade 3D</strong>, gêmeo digital de energia e ocupação.{" "}
           <strong>Dados de exemplo (fictícios)</strong>, gerados por curvas-tipo documentadas no
-          README e em <code>src/lib/data.ts</code> — não são medições reais de nenhum prédio. O
+          README e em <code>src/lib/data.ts</code>, não são medições reais de nenhum prédio. O
           projeto não coleta dado pessoal, não usa cookie e não chama nenhuma API externa: tudo
           roda no seu navegador. Veja os limites honestos no README.
         </div>

@@ -187,7 +187,7 @@ function buildCityData(): CityData {
   return CityDataSchema.parse({
     district: "Distrito do Carmo",
     city: "Cidade de Exemplo (fictícia)",
-    note: "Dados de exemplo (fictícios) gerados por curvas-tipo documentadas — não são medições reais.",
+    note: "Dados de exemplo (fictícios) gerados por curvas-tipo documentadas, não são medições reais.",
     buildings,
   });
 }

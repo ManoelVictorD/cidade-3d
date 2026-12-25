@@ -29,7 +29,7 @@ export default function BuildingTable() {
     <section className="table-card" aria-label="Tabela de prédios">
       <div className="table-head">
         <h2>
-          Prédios — {formatHour(hour)} ({rows.length} de {CITY_DATA.buildings.length})
+          Prédios: {formatHour(hour)} ({rows.length} de {CITY_DATA.buildings.length})
         </h2>
         <span style={{ fontSize: 13, color: "var(--cidade-muted)" }}>
           Clique numa linha para ver o detalhe no painel lateral.
