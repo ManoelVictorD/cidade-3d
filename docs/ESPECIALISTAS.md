@@ -111,3 +111,28 @@ exige atualizar esta tabela na mesma passada.
 ### Tabela de decisão (ESP-14)
 
 consumptionClass em src/lib/model.ts: condições consumo válido, média válida e razão entre consumo e média nas faixas de até 0,5, entre 0,5 e 1,25, de 1,25 a 2 e de 2 para cima. Colunas viáveis exercidas: 8 de 8 (cada faixa, as fronteiras exatas de 0,5, 1,25 e 2, consumo não finito e média zero ou negativa). Cobertura medida: 8/8 colunas executadas em tests/tabela-decisao-esp14.test.ts.
+
+## ESP-15 a ESP-21 (2026-12-27)
+
+- ESP-15 N/A: a cidade é geometria 3D desenhada na hora no canvas,
+  com prédio, energia e ocupação calculados. Não há imagem de
+  conteúdo em raster na página, então `srcset` não tem o que declarar.
+- ESP-16 PASSA: página única com título descritivo, gêmeo digital de
+  energia e ocupação, conferido no `index.html`. A cena muda por
+  dentro, sem virar página nova.
+- ESP-17 PASSA: varredura completa incluindo `scripts/qa-visual.mjs`,
+  onde cinco capturas vazias engoliam falha de estilo de congelamento,
+  fontes, espera de texto, estado carregando e navegação. Todas agora
+  registram aviso nomeado no stderr, sem mudar critério de reprovação.
+- ESP-18 PASSA, criado nesta passada: `.env.example` lista
+  `FUZZ_RUNS`, `QA_SHOTS_DIR`, navegador da QA e `ESP14_ROOT`,
+  opcionais e sem valor real. A cena não lê variável nenhuma.
+- ESP-19 PASSA, conferido no conteúdo do `ci.yml`: revisão de
+  dependência em pull request, SHA completo da action e
+  `fail-on-severity: high`.
+- ESP-20 PASSA: critério de chamar pessoa no `docs/SLO.md` para cena
+  que para de abrir de forma confirmada, com quadro lento isolado
+  fora do chamado.
+- ESP-21 N/A: energia e ocupação saem de modelo físico e regra
+  determinística sobre os prédios, não de modelo treinado com dado.
+  Sem treino e sem serviço, não há esquema para cruzar.
